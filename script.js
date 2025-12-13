@@ -1,20 +1,35 @@
 function registerUser() {
   let fullName = prompt("Enter your username:");
-
-  if (fullName.length < 3) {
-    alert("Full Name must be at least 3 characters long.");
+  while (
+    !fullName ||
+    fullName
+      .trim()
+      .split(" ")
+      .filter((w) => w.length >= 2).length !== 2
+  ) {
+    alert("Full Name must be at least two words.");
     fullName = prompt("Enter your username:");
   }
 
   let email = prompt("Enter your email:");
-  if (!email.includes("@")) {
+  while (!email.includes("@") || !email.includes(".")) {
     alert("Please enter a valid email address.");
     email = prompt("Enter your email:");
   }
 
-  let password = prompt("Enter your password:");
-  while (!password || password.length < 8) {
-    alert("Password must at least be 8 characters long.");
+  let password = prompt(
+    "Enter your password (minimum 8 characters, 1uppercase, 1 number, 1 special character):"
+  );
+  while (
+    !password ||
+    password.length < 8 ||
+    password[0] !== password[0].toUpperCase() ||
+    !/\d/.test(password) ||
+    !/[!@#$%^&*]/.test(password)
+  ) {
+    alert(
+      "Password must at least be 8 characters long, Include 1 uppercase letter, 1 number and 1 special character."
+    );
     password = prompt("Enter your password:");
   }
 
